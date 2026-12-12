@@ -19,13 +19,15 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt pyinstaller
+          pip install -r requirements.txt pyinstaller cython setuptools
+      - name: Compile code to native form (protect source)
+        run: python compile_code.py
       - name: Build EXE files
         run: |
-          pyinstaller --onefile --windowed --icon icon-word.ico --name BANAN-Word banan_word.py
-          pyinstaller --onefile --windowed --icon icon-excel.ico --name BANAN-Excel banan_excel.py
-          pyinstaller --onefile --windowed --icon icon-powerpoint.ico --name BANAN-PowerPoint banan_powerpoint.py
-          pyinstaller --onefile --windowed --icon icon-word.ico --name BANAN-Office-Setup banan_setup.py
+          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_office --icon icon-word.ico --name BANAN-Word obf/banan_word.py
+          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_office --icon icon-excel.ico --name BANAN-Excel obf/banan_excel.py
+          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_office --icon icon-powerpoint.ico --name BANAN-PowerPoint obf/banan_powerpoint.py
+          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_setup --icon icon-word.ico --name BANAN-Office-Setup obf/banan_setup_main.py
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -44,4 +46,8 @@ jobs:
 
             Tylko jeden program: pobierz osobno BANAN-Word.exe,
             BANAN-Excel.exe albo BANAN-PowerPoint.exe.
+
+            (c) ToNieBanan. Pobieranie i uzywanie za darmo.
+            Zakaz kopiowania kodu, dekompilacji i rozpowszechniania
+            bez zgody autora - zobacz LICENSE.
           files: dist/*.exe
