@@ -1,0 +1,40 @@
+# BANAN Office
+
+Trzy osobne aplikacje biurowe wyglądające jak prawdziwy Microsoft Office
+(jasny motyw, wstążka File/Home/Insert..., grupy Clipboard/Font/Paragraph).
+Pliki mają prawdziwe końcówki i otwierają się w Microsoft Office oraz LibreOffice.
+
+| Aplikacja | Pliki | Opcje |
+|---|---|---|
+| **BANAN Word** | `.docx`, eksport `.pdf` | formatowanie, style, nagłówki, listy, tabele, obrazki, kształty, nagłówek/stopka, numer strony, znak wodny, kolumny, przypisy, spis treści, sprawdzanie pisowni, tłumaczenie PL↔EN, znajdź i zamień, koperty i etykiety |
+| **BANAN Excel** | `.xlsx` | siatka komórek, formuły PL/EN (`SUMA`, `ŚREDNIA`, `JEŻELI`, `LICZ.JEŻELI`, `SUMA.JEŻELI`, `ZAOKR`, `DZIŚ`), formatowanie, formatowanie warunkowe, filtry, sortowanie, zamrażanie wiersza, wiele arkuszy (dodawanie/usuwanie/zmiana nazwy), wykresy słupkowy/liniowy/kołowy, tabela przestawna |
+| **BANAN PowerPoint** | `.pptx`, eksport slajdów do `.png` | slajdy i układy, motywy Design, **Designer** (po dodaniu grafiki i napisu pokazuje propozycje układów: obrazek po lewej/prawej/na górze/na cały slajd — klikasz i masz gotowy slajd), tabele, wykresy, przejścia (Fade/Slide/Push/Wipe), animacje tekstu, widok sortowania slajdów, pokaz na pełnym ekranie, notatki |
+
+
+## Pobieranie .exe (Windows)
+
+Gotowe pliki `BANAN-Word.exe`, `BANAN-Excel.exe` i `BANAN-PowerPoint.exe`
+buduje automatycznie GitHub Actions na Windowsie i publikuje w
+[Releases](../../releases).
+
+## Uruchomienie z kodu (Python 3)
+
+```bash
+pip install -r requirements.txt
+python banan_word.py
+python banan_excel.py
+python banan_powerpoint.py
+```
+
+## Budowanie .exe samemu na Windows
+
+Uruchom **`build_exe.bat`** (wymaga Pythona 3). Powstaną trzy pliki w `dist\`.
+
+## Testy
+
+```bash
+python test_office.py
+```
+
+Tworzy `test.docx`, `test.xlsx`, `test.pptx` i sprawdza treść, formatowanie,
+formuły, arkusze, Designer oraz eksporty PDF/PNG.
