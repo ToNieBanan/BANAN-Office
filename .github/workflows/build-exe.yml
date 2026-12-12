@@ -22,9 +22,9 @@ jobs:
           pip install -r requirements.txt pyinstaller
       - name: Build EXE files
         run: |
-          pyinstaller --onefile --windowed --name BANAN-Word banan_word.py
-          pyinstaller --onefile --windowed --name BANAN-Excel banan_excel.py
-          pyinstaller --onefile --windowed --name BANAN-PowerPoint banan_powerpoint.py
+          pyinstaller --onefile --windowed --icon icon-word.ico --name BANAN-Word banan_word.py
+          pyinstaller --onefile --windowed --icon icon-excel.ico --name BANAN-Excel banan_excel.py
+          pyinstaller --onefile --windowed --icon icon-powerpoint.ico --name BANAN-PowerPoint banan_powerpoint.py
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
