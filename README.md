@@ -13,9 +13,16 @@ Pliki mają prawdziwe końcówki i otwierają się w Microsoft Office oraz Libre
 
 ## Pobieranie .exe (Windows)
 
-Gotowe pliki `BANAN-Word.exe`, `BANAN-Excel.exe` i `BANAN-PowerPoint.exe`
-buduje automatycznie GitHub Actions na Windowsie i publikuje w
-[Releases](../../releases).
+Gotowe pliki buduje automatycznie GitHub Actions na Windowsie i publikuje w
+[Releases](../../releases). Masz dwie opcje:
+
+- **Cały Office naraz:** pobierz **`BANAN-Office-Setup.exe`** — instalator
+  pokaże warunki korzystania do zaakceptowania, pozwoli wybrać programy
+  i folder, a potem sam pobierze i zainstaluje wybrane aplikacje
+  (na Windowsie doda też skróty na pulpicie).
+- **Tylko jeden program:** pobierz pojedynczy `BANAN-Word.exe`,
+  `BANAN-Excel.exe` albo `BANAN-PowerPoint.exe` — każdy działa sam,
+  bez instalatora.
 
 ## Uruchomienie z kodu (Python 3)
 
@@ -24,6 +31,7 @@ pip install -r requirements.txt
 python banan_word.py
 python banan_excel.py
 python banan_powerpoint.py
+python banan_setup.py   # instalator
 ```
 
 ## Budowanie .exe samemu na Windows
@@ -34,6 +42,7 @@ Uruchom **`build_exe.bat`** (wymaga Pythona 3). Powstaną trzy pliki w `dist\`.
 
 ```bash
 python test_office.py
+python test_setup.py    # testy instalatora
 ```
 
 Tworzy `test.docx`, `test.xlsx`, `test.pptx` i sprawdza treść, formatowanie,
