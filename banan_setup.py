@@ -46,7 +46,13 @@ TERMS = """WARUNKI KORZYSTANIA Z PROGRAMU BANAN OFFICE
 5. Nie wolno podszywać sie pod autora programu ani sprzedawać
    programu jako własnego.
 
-6. Instalator pobiera pliki programów z GitHub Releases
+6. © ToNieBanan. Wszelkie prawa zastrzeżone. Bez zgody autora
+   NIE WOLNO: kopiować ani rozpowszechniać kodu i programów,
+   dekompilować ani rozpakowywać plików .exe, obchodzić
+   zabezpieczeń kodu ani udostępniać zmienionych wersji.
+   Pobieranie i używanie programu jest dozwolone.
+
+7. Instalator pobiera pliki programów z GitHub Releases
    (github.com/ToNieBanan/BANAN-Office) i zapisuje je
    w wybranym przez Ciebie folderze.
 

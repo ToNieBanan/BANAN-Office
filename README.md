@@ -47,3 +47,15 @@ python test_setup.py    # testy instalatora
 
 Tworzy `test.docx`, `test.xlsx`, `test.pptx` i sprawdza treść, formatowanie,
 formuły, arkusze, Designer oraz eksporty PDF/PNG.
+
+## Prawa autorskie i licencja
+
+© 2026 **ToNieBanan**. Wszelkie prawa zastrzeżone — szczegóły w pliku
+[LICENSE](LICENSE).
+
+Każdy może **pobrać i używać** gotowych plików `.exe` z Releases za darmo.
+Natomiast **bez zgody autora nie wolno** kopiować ani rozpowszechniać kodu
+i programów, dekompilować ani rozpakowywać plików `.exe`, obchodzić
+zabezpieczeń kodu ani udostępniać zmienionych wersji. Pliki `.exe` są
+budowane z kodu skompilowanego do postaci natywnej, żeby kodu źródłowego
+nie dało się łatwo wyciągnąć z programu.
