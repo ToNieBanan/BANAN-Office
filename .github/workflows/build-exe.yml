@@ -25,6 +25,7 @@ jobs:
           pyinstaller --onefile --windowed --icon icon-word.ico --name BANAN-Word banan_word.py
           pyinstaller --onefile --windowed --icon icon-excel.ico --name BANAN-Excel banan_excel.py
           pyinstaller --onefile --windowed --icon icon-powerpoint.ico --name BANAN-PowerPoint banan_powerpoint.py
+          pyinstaller --onefile --windowed --icon icon-word.ico --name BANAN-Office-Setup banan_setup.py
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -37,5 +38,10 @@ jobs:
           name: BANAN Office v1.0
           body: |
             BANAN Office - trzy programy jak prawdziwy Office.
-            Pobierz BANAN-Word.exe, BANAN-Excel.exe i BANAN-PowerPoint.exe.
+
+            Caly Office naraz: pobierz BANAN-Office-Setup.exe - instalator
+            z warunkami korzystania, wyborem programow i pobieraniem.
+
+            Tylko jeden program: pobierz osobno BANAN-Word.exe,
+            BANAN-Excel.exe albo BANAN-PowerPoint.exe.
           files: dist/*.exe
