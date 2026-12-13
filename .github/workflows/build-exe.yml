@@ -3,47 +3,87 @@ name: Build BANAN Office EXE
 on:
   push:
     branches: [main]
+    paths:
+      - "banan_office.py"
+      - "banan_setup.py"
+      - "banan_word.py"
+      - "banan_excel.py"
+      - "banan_powerpoint.py"
+      - "requirements.txt"
+      - "icon-*.ico"
+      - ".github/workflows/build-exe.yml"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: build-exe
+  cancel-in-progress: true
+
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          # Python 3.11: stabilny z PyInstallerem. 3.12 + --strip
+          # psulo python312.dll (Failed to load Python DLL /
+          # Nieprawidlowy dostep do lokalizacji w pamieci).
+          python-version: "3.11"
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt pyinstaller cython setuptools
-      - name: Compile code to native form (protect source)
-        run: python compile_code.py
+          python -m pip install --upgrade "pip==24.3.1"
+          pip install -r requirements.txt "pyinstaller==6.11.1"
+      # BEZ Cython (.pyd) i BEZ --strip/--optimize: strip na Windows
+      # uszkadza pliki PE/DLL PyInstallera. Budujemy ze zwyklych .py.
       - name: Build EXE files
         run: |
-          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_office --icon icon-word.ico --name BANAN-Word obf/banan_word.py
-          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_office --icon icon-excel.ico --name BANAN-Excel obf/banan_excel.py
-          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_office --icon icon-powerpoint.ico --name BANAN-PowerPoint obf/banan_powerpoint.py
-          pyinstaller --onefile --windowed --strip --optimize 2 --paths obf --hidden-import banan_setup --icon icon-word.ico --name BANAN-Office-Setup obf/banan_setup_main.py
+          pyinstaller --onefile --windowed --noconfirm --clean --icon icon-word.ico --name BANAN-Word banan_word.py
+          pyinstaller --onefile --windowed --noconfirm --clean --icon icon-excel.ico --name BANAN-Excel banan_excel.py
+          pyinstaller --onefile --windowed --noconfirm --clean --icon icon-powerpoint.ico --name BANAN-PowerPoint banan_powerpoint.py
+          pyinstaller --onefile --windowed --noconfirm --clean --icon icon-word.ico --name BANAN-Office-Setup banan_setup.py
+      # Kazdy .exe musi sie naprawde uruchomic (laduje Python DLL),
+      # inaczej build pada tutaj, a nie u Mateusza na komputerze.
+      - name: Test EXE files start (--self-test)
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($exe in Get-ChildItem dist\*.exe) {
+            Write-Host "Test: $($exe.Name)"
+            $p = Start-Process $exe.FullName -ArgumentList "--self-test" -PassThru
+            if (-not $p.WaitForExit(60000)) {
+              Write-Host "TIMEOUT: $($exe.Name) nie zakonczyl sie w 60 s"
+              $p.Kill(); $failed = $true; continue
+            }
+            Write-Host "  exit code: $($p.ExitCode)"
+            if ($p.ExitCode -ne 0) { $failed = $true }
+          }
+          if ($failed) { throw "Ktorys .exe nie przeszedl self-testu" }
+          Write-Host "Wszystkie .exe dzialaja."
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: BANAN-Office-Windows
           path: dist/*.exe
+          if-no-files-found: error
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0
           name: BANAN Office v1.0
+          fail_on_unmatched_files: true
           body: |
             BANAN Office - trzy programy jak prawdziwy Office.
 
+            📱 Na telefon (Android):
+            Pobierz BANAN-Office.apk
+
+            💻 Na komputer (Windows):
             Caly Office naraz: pobierz BANAN-Office-Setup.exe - instalator
             z warunkami korzystania, wyborem programow i pobieraniem.
-
             Tylko jeden program: pobierz osobno BANAN-Word.exe,
             BANAN-Excel.exe albo BANAN-PowerPoint.exe.
 
