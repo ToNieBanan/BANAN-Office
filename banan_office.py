@@ -2925,6 +2925,10 @@ APLIKACJE = {"word": BananWord, "excel": BananExcel,
 
 
 def uruchom(nazwa):
+    if "--self-test" in sys.argv:
+        # Test uruchomienia .exe (CI): importy i DLL dzialaja, bez GUI.
+        print("BANAN Office self-test OK:", nazwa)
+        return 0
     if nazwa not in APLIKACJE:
         print("Użycie: banan_office.py [word|excel|powerpoint]")
         return 2

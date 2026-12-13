@@ -367,6 +367,9 @@ class SetupApp:
 
 
 def main():
+    if "--self-test" in sys.argv:
+        print("BANAN Office Setup self-test OK")
+        return 0
     if tk is None:
         print("Brak tkinter - nie mozna uruchomic instalatora.")
         return 1
